@@ -1,6 +1,7 @@
 import unittest
 from converter import Converter
 
+
 class TestConverter(unittest.TestCase):
     def test_high(self):
         self.assertEqual(Converter.do(100.7), 1000)
@@ -21,6 +22,19 @@ class TestConverter(unittest.TestCase):
     def test_low(self):
         self.assertEqual(Converter.do(-30.5), -2000)
         self.assertEqual(Converter.do(-100.0), -2000)
+
+
+
+    def test_160(self):
+        self.assertEqual(Converter.do(160.0), 1000)
+
+    def test_z(self):
+        x = int("0.0")
+        with self.assertRaises(ValueError):
+            Converter.do(x)
+
+        self.assertEqual(Converter.do(x), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
